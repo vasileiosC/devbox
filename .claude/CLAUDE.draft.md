@@ -7,9 +7,6 @@ You are on a Namespace devbox (Ubuntu 24.04, user `devbox`). Setup source: githu
 - Go toolchain, gopls, golangci-lint (runs after every .go edit).
 - Linear and Notion MCP.
 
-## Where to look
-- Cross-repo practices: Notion → Development → Dev Docs, rows where Applies to = All or this repo.
-
 ## Rules
 - Never print or copy secrets.
 - Repos are under /workspaces.
