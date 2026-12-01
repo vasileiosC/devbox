@@ -25,6 +25,10 @@ echo "$(git config user.email) $signing_pub" > ~/.ssh/allowed_signers
 ## Claude bootstrapping
 ####################################
 
+# The Image pins Claude Code to the version current at build time; update it
+# on every Devbox. Non-fatal so a failed download doesn't abort Bootstrap.
+claude update || echo "warning: claude update failed; keeping $(claude --version)" >&2
+
 # Linear MCP
 # Claude runs headersHelper on each connect, so the API key is read from
 # 1Password at runtime and never written to disk.
