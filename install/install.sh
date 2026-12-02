@@ -22,6 +22,19 @@ signing_pub="$(op read 'op://Claude/GitHub Sign Key/public key')"
 echo "$(git config user.email) $signing_pub" > ~/.ssh/allowed_signers
 
 ####################################
+## System packages
+####################################
+
+# The Image's packages are as old as its last build; upgrade them on every
+# Devbox. Non-fatal so a mirror outage doesn't abort Bootstrap.
+if ! {
+  sudo apt-get update -q &&
+  sudo DEBIAN_FRONTEND=noninteractive apt-get upgrade -y -q
+}; then
+  echo "warning: apt upgrade failed; keeping the Image's packages" >&2
+fi
+
+####################################
 ## Claude bootstrapping
 ####################################
 
